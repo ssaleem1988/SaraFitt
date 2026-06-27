@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaraFit</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;background:#f7f3ee;color:#222}
+.wrap{max-width:520px;margin:auto;padding:22px 16px 95px}
+h1{font-size:34px;margin:0 0 4px}.sub{color:#777;margin-bottom:18px}
+.card{background:white;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:#fafafa;border-radius:18px;padding:14px}
+.label{color:#777;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.num{font-size:27px;font-weight:800;margin-top:4px}
+button{width:100%;border:0;border-radius:18px;padding:15px 10px;font-size:17px;font-weight:700;margin:5px 0;background:#6d5bd0;color:white}
+button.light{background:#ebe7ff;color:#38298f}
+button.pink{background:#ffe8ee;color:#9e3150}
+button.gold{background:#fff7d7;color:#705900}
+input{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:16px;padding:14px;font-size:18px;margin:7px 0 12px;background:white}
+.bar{background:#eee;height:13px;border-radius:99px;overflow:hidden;margin-top:8px}.fill{height:100%;background:#6d5bd0;width:0%}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;gap:4px;padding:10px 8px 22px}
+.nav button{font-size:13px;border-radius:14px;padding:11px 3px;background:#f0edff;color:#38298f}
+.hidden{display:none}li{margin:9px 0}.coach{background:#fff7d7}.tiny{font-size:14px;color:#777}
+.pill{display:inline-block;background:#ebe7ff;color:#38298f;padding:6px 10px;border-radius:999px;font-size:14px;margin:4px 4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>SaraFit</h1>
+<div class="sub">EveryPlate, protein, water, steps, and progress.</div>
+
+<section id="home">
+<div class="card grid">
+<div class="metric"><div class="label">Calories</div><div class="num"><span id="cal">0</span>/1500</div><div class="bar"><div id="calbar" class="fill"></div></div></div>
+<div class="metric"><div class="label">Protein</div><div class="num"><span id="pro">0</span>g/105g</div><div class="bar"><div id="probar" class="fill"></div></div></div>
+<div class="metric"><div class="label">Water</div><div class="num"><span id="water">0</span>/10</div></div>
+<div class="metric"><div class="label">Steps</div><div class="num"><span id="steps">0</span>/6000</div></div>
+</div>
+
+<div class="card coach">
+<h2>Coach Sara</h2>
+<p id="note">Tap foods below to log today.</p>
+<div id="statusPills"></div>
+</div>
+
+<div class="card">
+<h2>Quick add</h2>
+<div class="grid">
+<button class="light addFood" data-name="Coffee + sugar" data-cal="30" data-pro="0">☕ Coffee</button>
+<button class="light addFood" data-name="Banana" data-cal="100" data-pro="1">🍌 Banana</button>
+<button class="light addFood" data-name="2 Oreos" data-cal="110" data-pro="1">🍪 2 Oreos</button>
+<button class="light addFood" data-name="White Claw" data-cal="100" data-pro="0">🍹 White Claw</button>
+<button class="light addFood" data-name="Quest taco chips" data-cal="140" data-pro="19">🌮 Quest chips</button>
+<button class="light addFood" data-name="Barebells Cookies & Caramel" data-cal="200" data-pro="20">🍫 Barebells</button>
+<button class="light addFood" data-name="Cottage cheese" data-cal="90" data-pro="13">🥣 Cottage cheese</button>
+<button class="light addFood" data-name="Greek yogurt + Jell-O" data-cal="150" data-pro="18">🥛 Yogurt mix</button>
+</div>
+</div>
+
+<div class="card"><h2>Today</h2><ul id="log"></ul></div>
+</section>
+
+<section id="meals" class="hidden">
+<div class="card">
+<h2>EveryPlate Dinner</h2>
+<p class="tiny">Use an estimate or add exact calories/protein from the recipe card.</p>
+<button class="gold addFood" data-name="EveryPlate lighter dinner" data-cal="550" data-pro="30">Fit/lighter dinner estimate</button>
+<button class="gold addFood" data-name="EveryPlate regular dinner" data-cal="700" data-pro="35">Regular dinner estimate</button>
+<button class="gold addFood" data-name="EveryPlate higher-cal dinner" data-cal="850" data-pro="40">Higher-cal dinner estimate</button>
+</div>
+
+<div class="card">
+<h2>Add exact EveryPlate meal</h2>
+<input id="epName" placeholder="Meal name">
+<input id="epCal" type="number" placeholder="Calories from card">
+<input id="epPro" type="number" placeholder="Protein grams">
+<button id="addEveryPlateBtn">Add EveryPlate meal</button>
+</div>
+</section>
+
+<section id="addtab" class="hidden">
+<div class="card">
+<h2>Add custom food</h2>
+<input id="name" placeholder="Food name">
+<input id="cals" type="number" placeholder="Calories">
+<input id="protein" type="number" placeholder="Protein grams">
+<button id="customBtn">Add food</button>
+</div>
+<div class="card">
+<h2>Water + Steps</h2>
+<button id="water1">+ 1 cup water / Propel</button>
+<button id="water2" class="light">+ 2 cups</button>
+<input id="stepInput" type="number" placeholder="Steps from phone/watch">
+<button id="saveStepsBtn">Save steps</button>
+<p class="tiny">Manual for now. Automatic Apple Watch syncing would need a native iPhone app later.</p>
+</div>
+</section>
+
+<section id="progress" class="hidden">
+<div class="card">
+<h2>Body-shape check-in</h2>
+<input id="weight" placeholder="Weight optional">
+<input id="waist" placeholder="Waist">
+<input id="hips" placeholder="Hips">
+<input id="thigh" placeholder="Thigh">
+<input id="arm" placeholder="Arm">
+<button id="saveCheckBtn">Save check-in</button>
+</div>
+<div class="card"><h2>Saved check-ins</h2><ul id="checks"></ul></div>
+</section>
+
+<section id="reset" class="hidden">
+<div class="card">
+<h2>Start fresh</h2>
+<p>This clears only today’s food, water, and steps.</p>
+<button class="pink" id="resetBtn">Clear today</button>
+</div>
+</section>
+</div>
+
+<div class="nav">
+<button class="tabBtn" data-tab="home">Home</button>
+<button class="tabBtn" data-tab="meals">Meals</button>
+<button class="tabBtn" data-tab="addtab">Add</button>
+<button class="tabBtn" data-tab="progress">Progress</button>
+<button class="tabBtn" data-tab="reset">Reset</button>
+</div>
+
+<script>
+(function(){
+const CAL_GOAL=1500, PRO_GOAL=105, WATER_GOAL=10;
+const key="sarafit-"+new Date().toISOString().slice(0,10);
+let state=JSON.parse(localStorage.getItem(key)||'{"foods":[],"water":0,"steps":0}');
+let checks=JSON.parse(localStorage.getItem("sarafit-checks")||'[]');
+
+function save(){localStorage.setItem(key,JSON.stringify(state));render();}
+function addFood(name,cal,pro){state.foods.push({name:name,cal:Number(cal),pro:Number(pro)});save();}
+function showTab(id){
+ ["home","meals","addtab","progress","reset"].forEach(function(x){document.getElementById(x).classList.add("hidden");});
+ document.getElementById(id).classList.remove("hidden");
+ render();
+}
+function render(){
+ let cal=state.foods.reduce((s,f)=>s+Number(f.cal||0),0);
+ let pro=state.foods.reduce((s,f)=>s+Number(f.pro||0),0);
+ document.getElementById("cal").textContent=cal;
+ document.getElementById("pro").textContent=pro;
+ document.getElementById("water").textContent=state.water;
+ document.getElementById("steps").textContent=Number(state.steps).toLocaleString();
+ document.getElementById("calbar").style.width=Math.min(100,cal/CAL_GOAL*100)+"%";
+ document.getElementById("probar").style.width=Math.min(100,pro/PRO_GOAL*100)+"%";
+ let remaining=CAL_GOAL-cal;
+ let note="You’re doing fine. Choose your next snack based on real hunger.";
+ if(cal===0) note="Start by logging coffee/breakfast. Today’s goals are 1,500 calories and 105g protein.";
+ else if(remaining<0) note="You’re over the calorie goal today, but it’s not ruined. Focus on water and stop snacking unless you’re truly hungry.";
+ else if(remaining<=150) note="You’re close to target. Drink water first; if still hungry, cottage cheese is the best light protein option.";
+ else if(pro<60 && cal>900) note="Protein is low today. If you’re hungry, choose cottage cheese, Greek yogurt, or Barebells over sweets.";
+ else if(pro>=PRO_GOAL) note="You hit your protein goal — huge win. Now just stay hydrated and listen to hunger.";
+ else if(state.water<4) note="Water is a good next move, especially if you had drinks or salty snacks.";
+ document.getElementById("note").textContent=note;
+ document.getElementById("statusPills").innerHTML =
+   '<span class="pill">'+(remaining>=0?remaining+" cal left":Math.abs(remaining)+" cal over")+'</span>'+
+   '<span class="pill">'+Math.max(0,PRO_GOAL-pro)+'g protein left</span>'+
+   '<span class="pill">'+Math.max(0,WATER_GOAL-state.water)+' cups water left</span>';
+ let log=document.getElementById("log"); log.innerHTML="";
+ if(!state.foods.length){log.innerHTML="<li>No food logged yet.</li>";}
+ state.foods.forEach(function(f){
+   let li=document.createElement("li");
+   li.textContent=f.name+": "+f.cal+" cal, "+f.pro+"g protein";
+   log.appendChild(li);
+ });
+ let cl=document.getElementById("checks"); cl.innerHTML="";
+ if(!checks.length){cl.innerHTML="<li>No check-ins yet.</li>";}
+ checks.slice(0,10).forEach(function(c){
+   let li=document.createElement("li");
+   li.textContent=c.date+": weight "+(c.weight||"-")+", waist "+(c.waist||"-")+", hips "+(c.hips||"-")+", thigh "+(c.thigh||"-")+", arm "+(c.arm||"-");
+   cl.appendChild(li);
+ });
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll(".addFood").forEach(function(btn){
+   btn.addEventListener("click",function(){
+     addFood(btn.dataset.name, btn.dataset.cal, btn.dataset.pro);
+   });
+ });
+ document.querySelectorAll(".tabBtn").forEach(function(btn){
+   btn.addEventListener("click",function(){ showTab(btn.dataset.tab); });
+ });
+ document.getElementById("customBtn").addEventListener("click",function(){
+   addFood(document.getElementById("name").value||"Food", document.getElementById("cals").value||0, document.getElementById("protein").value||0);
+   document.getElementById("name").value=""; document.getElementById("cals").value=""; document.getElementById("protein").value="";
+ });
+ document.getElementById("addEveryPlateBtn").addEventListener("click",function(){
+   addFood(document.getElementById("epName").value||"EveryPlate meal", document.getElementById("epCal").value||700, document.getElementById("epPro").value||35);
+   document.getElementById("epName").value=""; document.getElementById("epCal").value=""; document.getElementById("epPro").value="";
+ });
+ document.getElementById("water1").addEventListener("click",function(){state.water+=1;save();});
+ document.getElementById("water2").addEventListener("click",function(){state.water+=2;save();});
+ document.getElementById("saveStepsBtn").addEventListener("click",function(){state.steps=Number(document.getElementById("stepInput").value||0);save();});
+ document.getElementById("resetBtn").addEventListener("click",function(){state={foods:[],water:0,steps:0};save();});
+ document.getElementById("saveCheckBtn").addEventListener("click",function(){
+   checks.unshift({
+     date:new Date().toLocaleDateString(),
+     weight:document.getElementById("weight").value,
+     waist:document.getElementById("waist").value,
+     hips:document.getElementById("hips").value,
+     thigh:document.getElementById("thigh").value,
+     arm:document.getElementById("arm").value
+   });
+   localStorage.setItem("sarafit-checks",JSON.stringify(checks));
+   ["weight","waist","hips","thigh","arm"].forEach(function(id){document.getElementById(id).value="";});
+   render();
+ });
+ render();
+});
+})();
+</script>
+</body>
+</html>
